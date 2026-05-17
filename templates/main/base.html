@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogMS — Visual Dashboard</title>
+    <meta name="description" content="A beautiful, modern blog management system with stunning visual design.">
+    <link rel="stylesheet" href="{% static 'assets/vendors/font-awesome/css/all.min.css' %}">
+    <link href="{% static 'assets/vendors/aos/aos.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/custom.css' %}">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Floating Orbs (animated glow blobs) -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- ✦ Blog GIF Animated Background ✦ -->
+    <div id="blog-gif-bg"></div>
+
+    <!-- Sticky Glassmorphism Header -->
+    <header class="edica-header">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand navbar-brand-text mr-4" href="{% url 'home' %}">
+                    <i class="fas fa-feather-alt mr-2" style="color: var(--neon-blue);"></i>BlogMS
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#edicaMainNav" aria-expanded="false">
+                    <i class="fas fa-bars" style="color: var(--neon-blue);"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="edicaMainNav">
+                    <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="{% url 'home' %}"><i class="fas fa-home mr-1"></i>Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'blog' %}"><i class="fas fa-newspaper mr-1"></i>Blogs</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'about' %}"><i class="fas fa-user mr-1"></i>About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}"><i class="fas fa-envelope mr-1"></i>Contact</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/admin/"><i class="fas fa-shield-alt mr-1"></i>Admin</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/user/"><i class="fas fa-user-circle mr-1"></i>User</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-shrink-0" style="position: relative; z-index: 1;">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="edica-footer">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="fas fa-feather-alt mr-2" style="color: var(--neon-blue); opacity: 0.6;"></i>
+                Blog Management System &copy; 2026 &nbsp;·&nbsp; Built with passion
+            </p>
+        </div>
+    </footer>
+
+    <script src="{% static 'assets/vendors/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'assets/vendors/bootstrap/dist/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'assets/vendors/aos/aos.js' %}"></script>
+    <script>
+        AOS.init({ duration: 900, once: true, offset: 80 });
+
+        /* ── Particle System ───────────────────────────────── */
+        (function () {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let W, H, particles = [];
+
+            function resize() {
+                W = canvas.width  = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const COLORS = ['rgba(0,210,255,', 'rgba(157,80,187,', 'rgba(255,60,172,', 'rgba(0,255,157,'];
+            const COUNT  = 55;
+
+            function randRange(a, b) { return a + Math.random() * (b - a); }
+
+            class Particle {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x    = randRange(0, W);
+                    this.y    = randRange(0, H);
+                    this.r    = randRange(1, 2.5);
+                    this.vx   = randRange(-0.25, 0.25);
+                    this.vy   = randRange(-0.4, -0.1);
+                    this.life = randRange(0.3, 0.9);
+                    this.dec  = randRange(0.0008, 0.002);
+                    this.col  = COLORS[Math.floor(Math.random() * COLORS.length)];
+                }
+                update() {
+                    this.x += this.vx; this.y += this.vy;
+                    this.life -= this.dec;
+                    if (this.life <= 0 || this.y < -10) this.reset();
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                    ctx.fillStyle = this.col + this.life + ')';
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < COUNT; i++) particles.push(new Particle());
+
+            function loop() {
+                ctx.clearRect(0, 0, W, H);
+                particles.forEach(p => { p.update(); p.draw(); });
+                requestAnimationFrame(loop);
+            }
+            loop();
+        })();
+    </script>
+    {% block extra_scripts %}{% endblock %}
+
+    <!-- ✦ Blog GIF Background Spawner ✦ -->
+    <script>
+    (function () {
+        const container = document.getElementById('blog-gif-bg');
+        if (!container) return;
+
+        // Blog-themed Font Awesome icon classes
+        const ICONS = [
+            'fas fa-feather-alt',   // writing quill
+            'fas fa-pen-nib',        // pen nib
+            'fas fa-book-open',      // open book
+            'fas fa-newspaper',      // newspaper
+            'fas fa-hashtag',        // hashtag #
+            'fas fa-quote-left',     // quote marks
+            'fas fa-star',           // star
+            'fas fa-at',             // @ mention
+            'fas fa-pencil-alt',     // pencil
+            'fas fa-paragraph',      // paragraph mark
+            'fas fa-align-left',     // text align
+            'fas fa-bookmark',       // bookmark
+            'fas fa-tag',            // tag/label
+            'fas fa-rss',            // RSS feed
+        ];
+
+        const GLOWS  = ['glow-blue', 'glow-purple', 'glow-green', 'glow-pink', 'glow-amber'];
+        const SIZES  = ['1rem', '1.3rem', '1.7rem', '2.1rem', '2.6rem', '3rem'];
+
+        function rand(a, b) { return a + Math.random() * (b - a); }
+        function randItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+        function spawnIcon() {
+            const el = document.createElement('i');
+            el.className = randItem(ICONS) + ' blog-float-icon ' + randItem(GLOWS);
+
+            const duration  = rand(8, 20);           // seconds to travel full height
+            const delay     = rand(0, duration);     // stagger start so screen is always populated
+            const swayX     = (Math.random() > 0.5 ? 1 : -1) * rand(20, 120);
+            const swayEnd   = (Math.random() > 0.5 ? 1 : -1) * rand(15, 80);
+            const rotMid    = (Math.random() > 0.5 ? 1 : -1) * rand(10, 35);
+            const rotEnd    = (Math.random() > 0.5 ? 1 : -1) * rand(5, 20);
+
+            el.style.cssText = `
+                left: ${rand(0, 95)}%;
+                font-size: ${randItem(SIZES)};
+                animation-duration: ${duration}s;
+                animation-delay: -${delay}s;
+                --sway-x: ${swayX}px;
+                --sway-end: ${swayEnd}px;
+                --rot-mid: ${rotMid}deg;
+                --rot-end: ${rotEnd}deg;
+            `;
+
+            container.appendChild(el);
+
+            // Remove element after it has completed its full lifecycle to prevent DOM bloat
+            setTimeout(() => {
+                if (el.parentNode === container) container.removeChild(el);
+            }, (duration + delay + 1) * 1000);
+        }
+
+        // Initial burst — fill the screen immediately with 22 icons at staggered points
+        for (let i = 0; i < 22; i++) spawnIcon();
+
+        // Keep spawning new icons to replace removed ones
+        setInterval(spawnIcon, 900);
+    })();
+    </script>
+</body>
+
+</html>

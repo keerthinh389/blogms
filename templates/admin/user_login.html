@@ -1,0 +1,380 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<style>
+/* ═══ USER LOGIN — "Creative Studio" Cyan/Purple Theme ═══ */
+
+/* ── Full page background image behind the login card ── */
+body {
+    background-color: #020617 !important;
+    position: relative;
+}
+
+/* The space/cosmos background image */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image: url('/static/assets/images/user_bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    filter: brightness(0.4) saturate(1.5);
+}
+
+/* Atmospheric gradient overlay */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse 70% 60% at 10% 10%,  rgba(0,210,255,0.2) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 55% at 90% 85%,  rgba(161,85,255,0.2) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 45% at 50% 50%,  rgba(0,255,157,0.06) 0%, transparent 65%);
+    animation: loginMeshDrift 20s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+@keyframes loginMeshDrift {
+    0%   { opacity: 1;   filter: hue-rotate(0deg); }
+    50%  { opacity: 0.85; filter: hue-rotate(30deg); }
+    100% { opacity: 1;   filter: hue-rotate(-20deg); }
+}
+
+.user-login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Floating decorative shapes */
+.user-deco {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+    animation: userDecoFloat 15s ease-in-out infinite alternate;
+}
+.user-deco-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,210,255,0.18), transparent 70%);
+    top: -100px; right: -100px;
+}
+.user-deco-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(157,80,187,0.2), transparent 70%);
+    bottom: -80px; left: -80px;
+    animation-direction: alternate-reverse;
+    animation-duration: 18s;
+}
+@keyframes userDecoFloat {
+    0%   { transform: translate(0,0) scale(1); }
+    50%  { transform: translate(40px,-30px) scale(1.1); }
+    100% { transform: translate(-20px,50px) scale(0.95); }
+}
+
+/* Card container */
+.user-card {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(10,15,35,0.85);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(0,210,255,0.12);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 40px rgba(0,210,255,0.06);
+    position: relative;
+    z-index: 2;
+    animation: cardFloat 6s ease-in-out infinite;
+}
+@keyframes cardFloat {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+/* Gradient top strip */
+.user-card-strip {
+    height: 5px;
+    background: linear-gradient(90deg, #00d2ff, #a155ff, #ff3cac, #00ff9d, #00d2ff);
+    background-size: 300%;
+    animation: stripScroll 5s linear infinite;
+}
+@keyframes stripScroll {
+    from { background-position: 0%; }
+    to   { background-position: 300%; }
+}
+
+.user-card-body {
+    padding: 48px 44px 40px;
+}
+
+/* Avatar/icon area */
+.user-avatar-area {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.user-avatar-circle {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0,210,255,0.15), rgba(157,80,187,0.15));
+    border: 2px solid rgba(0,210,255,0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #00d2ff;
+    margin-bottom: 14px;
+    box-shadow: 0 0 30px rgba(0,210,255,0.2);
+    animation: avatarSpin 8s linear infinite;
+}
+/* Rotating dashes around the circle */
+@keyframes avatarSpin {
+    from { box-shadow: 0 0 25px rgba(0,210,255,0.3), 0 0 50px rgba(157,80,187,0.15); }
+    50%  { box-shadow: 0 0 35px rgba(157,80,187,0.4), 0 0 60px rgba(0,210,255,0.2); }
+    to   { box-shadow: 0 0 25px rgba(0,210,255,0.3), 0 0 50px rgba(157,80,187,0.15); }
+}
+
+.user-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(0,210,255,0.55);
+    font-weight: 700;
+}
+
+.user-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 6px 0 4px;
+}
+.user-heading span {
+    background: linear-gradient(90deg, #00d2ff, #a155ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.user-sub {
+    font-size: 0.83rem;
+    color: rgba(140,170,210,0.5);
+}
+
+/* Message alerts */
+.user-alert {
+    margin: 20px 0 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+.user-alert.error {
+    background: rgba(255,60,100,0.1);
+    border: 1px solid rgba(255,60,100,0.25);
+    color: #ff6080;
+}
+.user-alert.success {
+    background: rgba(0,255,157,0.08);
+    border: 1px solid rgba(0,255,157,0.2);
+    color: #00ff9d;
+}
+
+/* Form */
+.user-form { margin-top: 28px; }
+
+.user-field-wrap { margin-bottom: 18px; }
+.user-field-label {
+    display: block;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(100,150,200,0.7);
+    margin-bottom: 8px;
+}
+.user-field {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(0,210,255,0.15);
+    border-radius: 12px;
+    padding: 13px 18px;
+    color: #e0eaff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+.user-field::placeholder { color: rgba(140,170,220,0.3); }
+.user-field:focus {
+    border-color: rgba(0,210,255,0.5);
+    background: rgba(0,210,255,0.05);
+    box-shadow: 0 0 0 3px rgba(0,210,255,0.1), 0 0 20px rgba(0,210,255,0.08);
+}
+
+.user-submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #00d2ff, #a155ff);
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.35s ease;
+    box-shadow: 0 4px 20px rgba(0,210,255,0.3);
+    position: relative;
+    overflow: hidden;
+}
+.user-submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+.user-submit-btn:hover::before { left: 100%; }
+.user-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,210,255,0.5), 0 0 40px rgba(161,85,255,0.3);
+}
+
+/* Bottom links */
+.user-bottom-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+.user-link {
+    font-size: 0.82rem;
+    color: rgba(100,150,200,0.6);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 500;
+}
+.user-link:hover { color: #00d2ff; }
+.user-link span { color: rgba(0,210,255,0.5); margin: 0 10px; }
+
+/* Role switcher tab */
+.role-switcher {
+    display: flex;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+.role-tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    text-decoration: none;
+    color: rgba(150,180,220,0.5);
+    transition: all 0.3s;
+}
+.role-tab.active {
+    background: rgba(0,210,255,0.12);
+    color: #00d2ff;
+    box-shadow: 0 0 12px rgba(0,210,255,0.15);
+}
+.role-tab:hover:not(.active) { color: rgba(200,220,255,0.7); }
+</style>
+
+<!-- Decorative orbs specific to this page -->
+<div class="user-deco user-deco-1"></div>
+<div class="user-deco user-deco-2"></div>
+
+<div class="user-login-wrap">
+    <div class="user-card">
+
+        <!-- Rainbow top strip -->
+        <div class="user-card-strip"></div>
+
+        <div class="user-card-body">
+
+            <!-- Role switcher -->
+            <div class="role-switcher">
+                <a href="/admin/login/" class="role-tab">
+                    <i class="fas fa-shield-alt mr-1"></i> Admin Login
+                </a>
+                <a href="#" class="role-tab active">
+                    <i class="fas fa-user mr-1"></i> User Login
+                </a>
+            </div>
+
+            <!-- Icon + heading -->
+            <div class="user-avatar-area">
+                <div class="user-avatar-circle">
+                    <i class="fas fa-feather-alt"></i>
+                </div>
+                <div class="user-eyebrow">Creative Portal</div>
+                <h1 class="user-heading">Welcome <span>Back</span></h1>
+                <p class="user-sub">Sign in to manage your blog content</p>
+            </div>
+
+            <!-- Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                <div class="user-alert {{ message.tags }}">
+                    <i class="fas fa-{% if message.tags == 'error' %}exclamation-circle{% else %}check-circle{% endif %} mr-2"></i>
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <form class="user-form" method="POST" action="{{ app_path }}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <div class="user-field-wrap">
+                    <label class="user-field-label" for="user_username">
+                        <i class="fas fa-user mr-1"></i> Username
+                    </label>
+                    <input type="text" id="user_username" name="username" class="user-field" placeholder="Your username" required autocomplete="username">
+                </div>
+
+                <div class="user-field-wrap">
+                    <label class="user-field-label" for="user_password">
+                        <i class="fas fa-lock mr-1"></i> Password
+                    </label>
+                    <input type="password" id="user_password" name="password" class="user-field" placeholder="Your password" required autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="user-submit-btn">
+                    <i class="fas fa-sign-in-alt mr-2"></i> Sign In &rarr;
+                </button>
+            </form>
+
+            <div class="user-bottom-links">
+                <a href="{% url 'signup' %}" class="user-link">
+                    <i class="fas fa-plus-circle mr-1"></i> Create Account
+                </a>
+                <span class="user-link"><span>|</span></span>
+                <a href="/" class="user-link">
+                    <i class="fas fa-home mr-1"></i> Back to Home
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,649 @@
+/* ============================================================
+   BLOGMS — MASTER STYLESHEET — "Vivid" Theme
+   Stunning, moving, picturized interface
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap');
+
+/* ── Root Tokens ─────────────────────────────────────────── */
+:root {
+  --neon-blue:    #00d2ff;
+  --neon-purple:  #9d50bb;
+  --neon-pink:    #ff3cac;
+  --neon-green:   #00ff9d;
+  --neon-amber:   #ffb800;
+  --glass-white:  rgba(255,255,255,0.05);
+  --border-glow:  rgba(255,255,255,0.1);
+  --dark-base:    #020617;
+  --card-dark:    rgba(10,15,35,0.85);
+}
+
+/* ── 1. Global Layout ────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--dark-base);
+  color: #f0f4ff;
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── 2. Animated Particle Canvas Background ──────────────── */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Animated gradient mesh behind everything */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 5%,  rgba(0,210,255,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 85% 15%, rgba(157,80,187,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 55% at 50% 90%, rgba(255,60,172,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 0%  80%, rgba(0,255,157,0.10) 0%, transparent 55%),
+    #020617;
+  animation: meshDrift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes meshDrift {
+  0%   { opacity: 1;   filter: hue-rotate(0deg); }
+  50%  { opacity: 0.85; filter: hue-rotate(30deg); }
+  100% { opacity: 1;   filter: hue-rotate(-20deg); }
+}
+
+/* ── 3. Floating Orbs ────────────────────────────────────── */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+.orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0,210,255,0.4), transparent 70%);
+  top: -150px; left: -150px;
+  animation: orbFloat1 22s ease-in-out infinite alternate;
+}
+.orb-2 {
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(157,80,187,0.35), transparent 70%);
+  bottom: -200px; right: -200px;
+  animation: orbFloat2 28s ease-in-out infinite alternate;
+}
+.orb-3 {
+  width: 450px; height: 450px;
+  background: radial-gradient(circle, rgba(255,60,172,0.25), transparent 70%);
+  top: 45%; left: 55%;
+  animation: orbFloat3 20s ease-in-out infinite alternate;
+}
+
+@keyframes orbFloat1 {
+  0%   { transform: translate(0,0) scale(1); }
+  33%  { transform: translate(80px,-60px) scale(1.15); }
+  66%  { transform: translate(-40px,100px) scale(0.9); }
+  100% { transform: translate(60px,30px) scale(1.05); }
+}
+@keyframes orbFloat2 {
+  0%   { transform: translate(0,0) scale(1); }
+  40%  { transform: translate(-100px,50px) scale(1.2); }
+  80%  { transform: translate(70px,-80px) scale(0.85); }
+  100% { transform: translate(-30px,20px) scale(1.1); }
+}
+@keyframes orbFloat3 {
+  0%   { transform: translate(0,0); }
+  50%  { transform: translate(-120px,-80px) scale(1.25); }
+  100% { transform: translate(80px,60px); }
+}
+
+/* ── 4. Navbar ───────────────────────────────────────────── */
+.edica-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(2,6,23,0.75) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(0,210,255,0.15) !important;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+  padding: 6px 0;
+}
+
+.nav-link {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: rgba(200,220,255,0.8) !important;
+  position: relative;
+  padding: 6px 16px !important;
+  transition: color 0.3s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  width: 0; height: 2px;
+  background: var(--neon-blue);
+  box-shadow: 0 0 8px var(--neon-blue);
+  border-radius: 2px;
+  transition: all 0.35s ease;
+  transform: translateX(-50%);
+}
+.nav-link:hover { color: #fff !important; }
+.nav-link:hover::after { width: 80%; }
+
+/* Navbar brand logo text */
+.navbar-brand-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+}
+
+/* ── 5. Hero Title ───────────────────────────────────────── */
+.main-page-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.8rem, 9vw, 6rem);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+  margin: 60px 0 10px;
+  background: linear-gradient(135deg, #fff 0%, var(--neon-blue) 40%, var(--neon-purple) 80%, var(--neon-pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: titleShimmer 4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 30px rgba(0,210,255,0.25));
+}
+
+@keyframes titleShimmer {
+  0%   { background-position: 0% 50%; filter: drop-shadow(0 0 25px rgba(0,210,255,0.3)); }
+  100% { background-position: 100% 50%; filter: drop-shadow(0 0 45px rgba(157,80,187,0.4)); }
+}
+
+.hero-subtitle {
+  text-align: center;
+  color: rgba(150,180,220,0.75);
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 50px;
+  letter-spacing: 0.3px;
+}
+
+/* ── 6. Color Themes per card ────────────────────────────── */
+.theme-blue   { --accent-color: #00d2ff; --accent-glow: rgba(0,210,255,0.4);   --art-a: #0048ff; --art-b: #00d2ff; }
+.theme-purple { --accent-color: #a155ff; --accent-glow: rgba(161,85,255,0.4);  --art-a: #6200ea; --art-b: #ff3cac; }
+.theme-emerald{ --accent-color: #00ff9d; --accent-glow: rgba(0,255,157,0.4);   --art-a: #004d40; --art-b: #00ff9d; }
+.theme-amber  { --accent-color: #ffb800; --accent-glow: rgba(255,184,0,0.4);   --art-a: #ff6f00; --art-b: #ffe57f; }
+.theme-rose   { --accent-color: #ff3366; --accent-glow: rgba(255,51,102,0.4);  --art-a: #b71c1c; --art-b: #ff80ab; }
+
+/* ── 7. Blog Cards — Full Picturized Form ────────────────── */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+  padding: 0 16px 60px;
+}
+
+.kanban-card {
+  background: var(--card-dark);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.45s cubic-bezier(0.175,0.885,0.32,1.275),
+              box-shadow 0.45s ease,
+              border-color 0.3s ease;
+  cursor: pointer;
+}
+.kanban-card:hover {
+  transform: translateY(-14px) scale(1.02);
+  border-color: var(--accent-color);
+  box-shadow:
+    0 25px 50px rgba(0,0,0,0.55),
+    0 0 30px var(--accent-glow),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* Glowing top accent bar */
+.kanban-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--art-a), var(--accent-color), var(--art-b));
+  z-index: 4;
+  animation: barGlow 3s ease-in-out infinite alternate;
+}
+@keyframes barGlow {
+  0%   { opacity: 0.7; box-shadow: none; }
+  100% { opacity: 1;   box-shadow: 0 0 12px var(--accent-glow); }
+}
+
+/* ── 7a. Card Art — CSS Gradient Illustration ──────────── */
+.card-art {
+  width: 100%;
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--art-a) 0%, #0a0f23 50%, var(--art-b, #00d2ff) 100%);
+  flex-shrink: 0;
+}
+
+/* Abstract animated art inside the card */
+.card-art::before {
+  content: '';
+  position: absolute;
+  width: 200%; height: 200%;
+  top: -50%; left: -50%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255,255,255,0.15) 0%, transparent 40%),
+    radial-gradient(circle at 75% 65%, var(--accent-color) 0%, transparent 35%),
+    radial-gradient(circle at 20% 80%, rgba(255,255,255,0.08) 0%, transparent 30%);
+  animation: artSwirl 8s linear infinite;
+}
+@keyframes artSwirl {
+  0%   { transform: rotate(0deg)   scale(1); }
+  50%  { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.card-art::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60%;
+  background: linear-gradient(to top, var(--card-dark), transparent);
+  z-index: 2;
+}
+
+/* Featured image (if exists) */
+.card-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transition: transform 0.9s cubic-bezier(0.25,1,0.5,1), opacity 0.4s;
+}
+.kanban-card:hover .card-art img { transform: scale(1.12); }
+
+/* Art icon — decorative centered symbol */
+.card-art-icon {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3.5rem;
+  color: rgba(255,255,255,0.15);
+  z-index: 3;
+  animation: iconPop 4s ease-in-out infinite alternate;
+}
+@keyframes iconPop {
+  0%   { transform: translate(-50%, -50%) scale(1)    rotate(0deg);   opacity: 0.15; }
+  100% { transform: translate(-50%, -50%) scale(1.25) rotate(15deg);  opacity: 0.25; }
+}
+
+/* Category badge overlay on image */
+.card-art-badge {
+  position: absolute;
+  top: 14px; left: 14px;
+  z-index: 5;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+/* Post ID tag */
+.card-art-id {
+  position: absolute;
+  top: 14px; right: 14px;
+  z-index: 5;
+  color: rgba(200,220,255,0.6);
+  font-size: 0.7rem;
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+}
+
+/* ── 7b. Card Body ─────────────────────────────────────── */
+.card-body-inner {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.card-body-inner h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+.card-body-inner h4 a {
+  color: #e0eaff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.card-body-inner h4 a:hover { color: var(--accent-color); }
+
+/* Progress bar */
+.progress-track {
+  height: 4px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 10px 0 18px;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--art-a), var(--accent-color));
+  box-shadow: 0 0 8px var(--accent-glow);
+  animation: progressLoad 1.4s ease-out forwards;
+}
+@keyframes progressLoad {
+  from { width: 0 !important; }
+}
+
+/* Author row */
+.card-author-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+.author-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.author-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--art-a), var(--accent-color));
+  color: #000;
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 10px var(--accent-glow);
+  flex-shrink: 0;
+}
+.author-name {
+  font-size: 0.82rem;
+  color: rgba(180,200,240,0.8);
+  font-weight: 500;
+}
+.card-date {
+  font-size: 0.75rem;
+  color: rgba(150,170,210,0.6);
+}
+
+.view-btn {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-color) !important;
+  text-decoration: none !important;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: gap 0.3s ease, color 0.3s;
+}
+.view-btn i { transition: transform 0.3s ease; }
+.kanban-card:hover .view-btn i { transform: translateX(4px); }
+
+/* ── 8. Kanban Board (Blog Page) ─────────────────────────── */
+.kanban-board {
+  display: flex;
+  gap: 18px;
+  padding: 0 20px 60px;
+  overflow-x: auto;
+  overflow-y: visible;
+  align-items: flex-start;
+  scrollbar-width: thin;
+  scrollbar-color: var(--neon-blue) rgba(255,255,255,0.05);
+}
+.kanban-board::-webkit-scrollbar { height: 6px; }
+.kanban-board::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 3px; }
+.kanban-board::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 3px; }
+
+.kanban-column {
+  flex: 0 0 300px;
+  min-height: 200px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 18px;
+  padding: 0 0 12px;
+  overflow: hidden;
+}
+
+.kanban-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 12px;
+}
+.kanban-header .badge {
+  background: rgba(255,255,255,0.08);
+  color: rgba(180,200,255,0.8);
+  font-size: 0.7rem;
+  padding: 3px 9px;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+/* Column accent colors on header */
+.col-popular     .kanban-header { color: var(--neon-blue);   border-left: 3px solid var(--neon-blue);   }
+.col-editor      .kanban-header { color: #a155ff;            border-left: 3px solid #a155ff;            }
+.col-latest      .kanban-header { color: var(--neon-green);  border-left: 3px solid var(--neon-green);  }
+.col-inspirational .kanban-header { color: var(--neon-amber);  border-left: 3px solid var(--neon-amber);  }
+.col-trending    .kanban-header { color: var(--neon-pink);   border-left: 3px solid var(--neon-pink);   }
+.col-recent      .kanban-header { color: #00d2ff;            border-left: 3px solid #00d2ff;            }
+
+/* Compact kanban card style for blog columns */
+.kanban-column .kanban-card {
+  margin: 0 12px 12px;
+  border-radius: 14px;
+}
+.kanban-column .card-art { height: 130px; }
+.kanban-column .card-body-inner { padding: 14px 16px 16px; }
+.kanban-column .card-body-inner h4 { font-size: 0.875rem; margin-bottom: 8px; }
+
+/* kanban inline bars (legacy) */
+.kanban-bars { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+.bar { height: 4px; border-radius: 6px; background: rgba(255,255,255,0.08); overflow: hidden; }
+.bar-1 { width: 80%; } .bar-2 { width: 60%; } .bar-3 { width: 90%; } .bar-4 { width: 45%; }
+.bar::after { content: ''; display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--neon-blue), rgba(255,255,255,0.3)); border-radius: 6px; }
+
+.kanban-card-title a { color: #d0e0ff; font-weight: 600; font-size: 0.88rem; text-decoration: none; display: block; margin-bottom: 8px; transition: color 0.25s; }
+.kanban-card-title a:hover { color: var(--neon-blue); }
+.kanban-card-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: rgba(150,170,210,0.7); margin-bottom: 6px; }
+.kanban-card-author { display: flex; align-items: center; gap: 6px; }
+.kanban-card-footer { display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; color: rgba(130,150,190,0.7); margin-top: 6px; }
+
+/* ── 9. Dynamic Badge ────────────────────────────────────── */
+.dynamic-badge {
+  background: rgba(255,255,255,0.05);
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+}
+
+/* ── 10. Hero section floating stats ─────────────────────── */
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 0 0 50px;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  text-align: center;
+  animation: statPop 0.6s ease-out both;
+}
+.hero-stat:nth-child(2) { animation-delay: 0.15s; }
+.hero-stat:nth-child(3) { animation-delay: 0.3s; }
+@keyframes statPop {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-stat-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-stat-label {
+  font-size: 0.78rem;
+  color: rgba(150,170,210,0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* ── 11. Section divider label ───────────────────────────── */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 16px 24px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(150,180,230,0.7);
+}
+.section-label::before,
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+}
+
+/* ── 12. Scroll-in animations ────────────────────────────── */
+[data-aos="fade-up"] { opacity: 0; transform: translateY(30px); }
+
+/* ══════════════════════════════════════════════════════════
+   BLOG GIF BACKGROUND — Floating Blog Elements Overlay
+   ══════════════════════════════════════════════════════════ */
+
+/* Container that holds all floating blog symbols */
+#blog-gif-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Each floating icon */
+.blog-float-icon {
+  position: absolute;
+  bottom: -120px;
+  font-size: 1.4rem;
+  opacity: 0;
+  animation: blogIconFloat linear infinite;
+  filter: blur(0.4px);
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+/* Core upward float + gentle sway */
+@keyframes blogIconFloat {
+  0%   { transform: translateY(0)    translateX(0)   rotate(0deg)   scale(0.8); opacity: 0; }
+  8%   { opacity: 0.55; }
+  50%  { transform: translateY(-50vh) translateX(var(--sway-x, 30px))  rotate(var(--rot-mid,  20deg)) scale(1.05); opacity: 0.45; }
+  92%  { opacity: 0.35; }
+  100% { transform: translateY(-105vh) translateX(var(--sway-end, -20px)) rotate(var(--rot-end, -10deg)) scale(0.75); opacity: 0; }
+}
+
+/* Glowing pulse on the icon itself */
+.blog-float-icon.glow-blue  { color: rgba(0, 210, 255, 0.7);  text-shadow: 0 0 18px rgba(0,210,255,0.9); }
+.blog-float-icon.glow-purple{ color: rgba(161, 85, 255, 0.7); text-shadow: 0 0 18px rgba(161,85,255,0.9); }
+.blog-float-icon.glow-green { color: rgba(0, 255, 157, 0.7);  text-shadow: 0 0 18px rgba(0,255,157,0.9); }
+.blog-float-icon.glow-pink  { color: rgba(255, 60, 172, 0.7); text-shadow: 0 0 18px rgba(255,60,172,0.9); }
+.blog-float-icon.glow-amber { color: rgba(255, 184, 0, 0.7);  text-shadow: 0 0 18px rgba(255,184,0,0.9); }
+
+/* Pulse ring (decorative ring that expands outward) */
+.blog-float-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0;
+  animation: ringPulse 3s ease-out infinite;
+}
+@keyframes ringPulse {
+  0%   { transform: translate(-50%,-50%) scale(0.5); opacity: 0.5; }
+  100% { transform: translate(-50%,-50%) scale(2.5); opacity: 0; }
+}
+
+/* ── Admin GIF Background (orange/red theme) ── */
+#blog-gif-bg.admin-theme .blog-float-icon.glow-blue  { color: rgba(255,100,30,0.7);  text-shadow: 0 0 18px rgba(255,100,30,0.9); }
+#blog-gif-bg.admin-theme .blog-float-icon.glow-purple{ color: rgba(255,170,0,0.7);   text-shadow: 0 0 18px rgba(255,170,0,0.9); }
+#blog-gif-bg.admin-theme .blog-float-icon.glow-green { color: rgba(255,60,60,0.7);   text-shadow: 0 0 18px rgba(255,60,60,0.9); }
+#blog-gif-bg.admin-theme .blog-float-icon.glow-pink  { color: rgba(255,200,50,0.7);  text-shadow: 0 0 18px rgba(255,200,50,0.9); }
+#blog-gif-bg.admin-theme .blog-float-icon.glow-amber { color: rgba(255,80,0,0.7);    text-shadow: 0 0 18px rgba(255,80,0,0.9); }
+
+/* ── 13. Footer ──────────────────────────────────────────── */
+.edica-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid rgba(255,255,255,0.06) !important;
+  background: rgba(2,6,23,0.5) !important;
+}
+.edica-footer p { color: rgba(100,120,160,0.8); font-size: 0.82rem; }
+
+/* ── 14. Responsive ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .blog-grid { grid-template-columns: 1fr; }
+  .kanban-board { flex-direction: column; overflow-x: visible; }
+  .kanban-column { flex: none; width: 100%; }
+  .hero-stats { gap: 20px; }
+}

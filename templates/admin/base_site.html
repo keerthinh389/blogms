@@ -1,0 +1,686 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+    {% if 'user' in request.path %}
+    <a href="{% url 'user_admin:index' %}" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+        <i class="fas fa-feather-alt" style="color:#00d2ff; filter:drop-shadow(0 0 10px #00d2ff);"></i>
+        <span style="background:linear-gradient(90deg,#00d2ff,#00ff9d); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:800; letter-spacing:2px;">
+            USER STUDIO
+        </span>
+    </a>
+    {% else %}
+    <a href="{% url 'admin:index' %}" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+        <i class="fas fa-shield-alt" style="color:#ff6030; filter:drop-shadow(0 0 10px #ff6030); animation: pulseIcon 2s infinite alternate;"></i>
+        <span style="background:linear-gradient(90deg,#ff6030,#ffaa00); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:800; letter-spacing:2px;">
+            ADMIN COMMAND
+        </span>
+    </a>
+    {% endif %}
+</h1>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+/* ── Shared keyframes ── */
+@keyframes pulseIcon {
+    from { transform: scale(1);    opacity: 0.8; }
+    to   { transform: scale(1.18); opacity: 1;   }
+}
+@keyframes headerGlow {
+    from { box-shadow: 0 2px 20px rgba(0,0,0,0.6); }
+    to   { box-shadow: 0 2px 30px rgba(var(--theme-glow-rgb), 0.25); }
+}
+</style>
+
+{% if 'user' in request.path %}
+<style>
+:root {
+    --theme-primary:     #00d2ff;
+    --theme-secondary:   #00ff9d;
+    --theme-accent:      #a155ff;
+    --theme-primary-rgb: 0, 210, 255;
+    --theme-glow-rgb:    0, 210, 255;
+}
+
+/* ── Animated background ── */
+body {
+    background-color: #020617 !important;
+    color: #e0eeff !important;
+    font-family: 'Outfit', sans-serif !important;
+    position: relative;
+}
+
+/* Full-page background image */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image: url('/static/assets/images/user_blog_workspace.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    filter: brightness(0.4) saturate(1.4);
+}
+
+/* Gradient overlay on top of image */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse 70% 50% at 5%  10%,  rgba(0,210,255,0.22) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 90% 80%,  rgba(0,255,157,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 55% 45%,  rgba(161,85,255,0.15) 0%, transparent 60%);
+    animation: meshDriftUser 18s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+@keyframes meshDriftUser {
+    0%   { opacity: 1;   filter: hue-rotate(0deg); }
+    50%  { opacity: 0.8; filter: hue-rotate(25deg); }
+    100% { opacity: 1;   filter: hue-rotate(-15deg); }
+}
+
+/* ── Header ── */
+#header {
+    background: rgba(2,8,25,0.9) !important;
+    backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(0,210,255,0.2) !important;
+    animation: headerGlow 4s ease-in-out infinite alternate;
+}
+#header h1 a { font-size: 1.3rem !important; }
+
+/* User header has a cyan top line */
+#header::after {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, #00d2ff, #00ff9d, #a155ff, #00d2ff);
+    background-size: 300%;
+    animation: stripScroll 6s linear infinite;
+}
+@keyframes stripScroll {
+    from { background-position: 0%; }
+    to   { background-position: 300%; }
+}
+
+/* ── Sidebar & modules ── */
+#nav-sidebar, div.module {
+    background: rgba(2, 8, 25, 0.7) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(0,210,255,0.12) !important;
+    border-radius: 16px !important;
+}
+
+
+/* ── Module headers ── */
+.module h2, .module caption {
+    background: linear-gradient(90deg, #00d2ff, #00ff9d) !important;
+    color: #020617 !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    border-radius: 0 !important;
+    font-size: 0.82rem !important;
+}
+.module h2 a, .module caption a {
+    color: #011627 !important; /* Premium dark navy */
+}
+
+
+/* ── Breadcrumbs ── */
+.breadcrumbs {
+    color: rgba(224, 238, 255, 0.7) !important;
+    font-weight: 600 !important;
+    margin-bottom: 15px !important;
+}
+.breadcrumbs a {
+    color: #00d2ff !important;
+}
+
+/* ── Table Headers ── */
+thead th {
+    background: rgba(2, 8, 25, 0.8) !important; /* Darker background for headers */
+    border-bottom: 1px solid rgba(0,210,255,0.3) !important;
+    padding: 12px 10px !important;
+}
+thead th a, thead th, .column-header a {
+    color: #00d2ff !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    font-size: 0.75rem !important;
+}
+
+/* ── Table Results ── */
+.results table {
+    background: transparent !important;
+}
+.results table tbody tr {
+    background: rgba(255,255,255,0.05) !important;
+}
+.results table tbody tr.selected {
+    background: rgba(0, 210, 255, 0.2) !important; /* Theme-colored selection */
+}
+.results table tbody td {
+    color: #e0eeff !important;
+    border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+}
+.results table tbody tr:hover {
+    background: rgba(0, 210, 255, 0.1) !important;
+}
+
+
+
+/* ── Links ── */
+a:link, a:visited { color: #00d2ff !important; transition: all 0.25s ease; }
+a:hover { color: #00ff9d !important; text-shadow: 0 0 10px rgba(0,255,157,0.5); }
+
+/* ── Special action links ── */
+.addlink    { color: #00ff9d !important; }
+.changelink { color: #00d2ff !important; }
+.deletelink { color: #ff6080 !important; }
+
+/* ── Table rows ── */
+tr:hover td { background: rgba(0,210,255,0.04) !important; }
+
+/* ── Buttons ── */
+.button, input[type=submit], .submit-row input {
+    background: linear-gradient(90deg, #00d2ff, #00ff9d) !important;
+    border-radius: 10px !important;
+    border: none !important;
+    color: #020617 !important;
+    font-weight: 800 !important;
+    transition: all 0.3s ease !important;
+    letter-spacing: 0.5px !important;
+}
+.button:hover, input[type=submit]:hover {
+    box-shadow: 0 0 20px rgba(0,210,255,0.5) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ── Form inputs ── */
+input, textarea, select {
+    background: rgba(2, 8, 25, 0.8) !important;
+    border: 1px solid rgba(0,210,255,0.3) !important;
+    border-radius: 8px !important;
+    color: #ffffff !important;
+    padding: 10px 14px !important;
+    font-size: 0.9rem !important;
+    line-height: 1.4 !important;
+    min-height: 44px !important;
+    box-sizing: border-box !important;
+    transition: all 0.3s ease !important;
+}
+
+
+select option {
+    background-color: #020819 !important;
+    color: #ffffff !important;
+}
+input:focus, textarea:focus, select:focus {
+    border-color: rgba(0,210,255,0.6) !important;
+    box-shadow: 0 0 12px rgba(0,210,255,0.2) !important;
+    outline: none !important;
+}
+
+
+}
+
+/* ── Search Bar ── */
+#changelist-search {
+    background: rgba(255,255,255,0.03) !important;
+    padding: 15px !important;
+    border-radius: 12px !important;
+    margin-bottom: 20px !important;
+    border: 1px solid rgba(0,210,255,0.1) !important;
+}
+#changelist-search input[type="text"] {
+    background: rgba(0,0,0,0.2) !important;
+    border: 1px solid rgba(0,210,255,0.3) !important;
+    color: #ffffff !important;
+}
+
+/* ── Changelist Action Bar ── */
+.actions {
+    background: rgba(2, 8, 25, 0.4) !important;
+    color: #e0eeff !important;
+    border-radius: 8px !important;
+    margin-bottom: 10px !important;
+    padding: 12px !important;
+    border: 1px solid rgba(0,210,255,0.1) !important;
+}
+.actions span.all, .actions span.action-counter, .actions span.question {
+    color: #00ff9d !important;
+    font-weight: 700 !important;
+}
+
+
+/* ── Recent actions panel ── */
+#recent-actions-module {
+    border: 1px solid rgba(0,255,157,0.1) !important;
+}
+#recent-actions-module h3 {
+    color: var(--theme-secondary) !important;
+    opacity: 0.9;
+    font-size: 0.85rem !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 1.2rem !important;
+}
+#recent-actions-module .mini.quiet {
+    color: #00ff9d !important; /* Brighter green/cyan for metadata */
+    font-weight: 600;
+    opacity: 0.9;
+}
+.quiet { color: rgba(224, 238, 255, 0.95) !important; }
+
+.results table tbody td {
+    color: #e0eeff !important;
+}
+.results table tbody tr:nth-child(even) {
+    background: rgba(255,255,255,0.02) !important;
+}
+.results table tbody tr.selected td {
+    color: #ffffff !important;
+}
+.module table { background: transparent !important; }
+.module table tr { background: transparent !important; border-bottom: 1px solid rgba(255,255,255,0.05) !important; }
+.module table td, .module table th { border: none !important; }
+
+
+
+</style>
+
+{% else %}
+<style>
+:root {
+    --theme-primary:     #ff6030;
+    --theme-secondary:   #ffaa00;
+    --theme-accent:      #ff3000;
+    --theme-primary-rgb: 255, 96, 48;
+    --theme-glow-rgb:    255, 100, 0;
+}
+
+/* ── Animated background ── */
+body {
+    background-color: #0a0005 !important;
+    color: #ffe8d6 !important;
+    font-family: 'Outfit', sans-serif !important;
+    position: relative;
+}
+
+/* Full-page background image */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image: url('/static/assets/images/admin_blog_workspace.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    filter: brightness(0.35) saturate(1.6);
+}
+
+/* Gradient overlay on top of image */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse 70% 50% at 95% 5%,   rgba(255,80,0,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 5%  90%,  rgba(255,160,0,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 45% 40%,  rgba(180,20,0,0.15) 0%, transparent 60%);
+    animation: meshDriftAdmin 18s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+@keyframes meshDriftAdmin {
+    0%   { opacity: 1;   filter: hue-rotate(0deg); }
+    50%  { opacity: 0.85; filter: hue-rotate(15deg); }
+    100% { opacity: 1;   filter: hue-rotate(-10deg); }
+}
+
+/* ── Header ── */
+#header {
+    background: rgba(15,5,0,0.92) !important;
+    backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(255,80,0,0.25) !important;
+    animation: headerGlow 4s ease-in-out infinite alternate;
+}
+#header h1 a { font-size: 1.3rem !important; }
+
+/* Admin header has a gold-red top line */
+#header::after {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, #ff4000, #ffaa00, #ff4000);
+    background-size: 300%;
+    animation: adminStripScroll 6s linear infinite;
+}
+@keyframes adminStripScroll {
+    from { background-position: 0%; }
+    to   { background-position: 300%; }
+}
+
+/* ── Modules ── */
+#nav-sidebar, div.module {
+    background: rgba(15, 5, 0, 0.8) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255,80,0,0.15) !important;
+    border-radius: 16px !important;
+}
+
+
+/* ── Module headers ── */
+.module h2, .module caption {
+    background: linear-gradient(90deg, #ff4000, #ffaa00) !important;
+    color: #120000 !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    border-radius: 0 !important;
+    font-size: 0.82rem !important;
+}
+.module h2 a, .module caption a {
+    color: #1a0000 !important; /* Soft dark red/black */
+}
+
+
+/* ── Breadcrumbs ── */
+.breadcrumbs {
+    color: rgba(255, 232, 214, 0.7) !important;
+    font-weight: 600 !important;
+    margin-bottom: 15px !important;
+}
+
+/* ── Search Bar ── */
+#changelist-search {
+    background: rgba(255,255,255,0.03) !important;
+    padding: 15px !important;
+    border-radius: 12px !important;
+    margin-bottom: 20px !important;
+    border: 1px solid rgba(255,80,0,0.15) !important;
+}
+#changelist-search input[type="text"] {
+    background: rgba(0,0,0,0.2) !important;
+    border: 1px solid rgba(255,80,0,0.3) !important;
+    color: #ffffff !important;
+}
+
+/* ── Changelist Action Bar ── */
+.actions {
+    background: rgba(15, 5, 0, 0.5) !important;
+    color: #ffe8d6 !important;
+    border-radius: 8px !important;
+    margin-bottom: 10px !important;
+    padding: 12px !important;
+    border: 1px solid rgba(255,80,0,0.15) !important;
+}
+.actions span.all, .actions span.action-counter, .actions span.question {
+    color: #ffaa00 !important;
+    font-weight: 700 !important;
+}
+
+.breadcrumbs a {
+    color: #ff8050 !important;
+}
+
+/* ── Table Headers ── */
+thead th {
+    background: rgba(15, 5, 0, 0.8) !important; /* Darker background for headers */
+    border-bottom: 1px solid rgba(255,80,0,0.4) !important;
+    padding: 12px 10px !important;
+}
+thead th a, thead th, .column-header a {
+    color: #ffaa00 !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    font-size: 0.75rem !important;
+}
+
+/* ── Table Results ── */
+.results table {
+    background: transparent !important;
+}
+.results table tbody tr {
+    background: rgba(255,255,255,0.05) !important;
+}
+.results table tbody tr.selected {
+    background: rgba(255, 128, 0, 0.2) !important; /* Theme-colored selection */
+}
+.results table tbody td {
+    color: #ffe8d6 !important;
+    border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+}
+.results table tbody tr:hover {
+    background: rgba(255, 128, 0, 0.1) !important;
+}
+
+
+
+/* ── Links ── */
+a:link, a:visited { color: #ff8050 !important; transition: all 0.25s ease; }
+a:hover { color: #ffaa00 !important; text-shadow: 0 0 10px rgba(255,170,0,0.5); }
+
+/* ── Action links ── */
+.addlink    { color: #ffaa00 !important; }
+.changelink { color: #ff8050 !important; }
+.deletelink { color: #ff3050 !important; }
+
+/* ── Admin CANNOT add (restricted) — show disabled style ── */
+.addlink[href*="add"]::after {
+    content: ' (Restricted)';
+    font-size: 0.7em;
+    opacity: 0.5;
+}
+
+/* ── Table rows ── */
+tr:hover td { background: rgba(255,80,0,0.04) !important; }
+
+/* ── Buttons ── */
+.button, input[type=submit], .submit-row input {
+    background: linear-gradient(90deg, #ff4000, #ffaa00) !important;
+    border-radius: 10px !important;
+    border: none !important;
+    color: #120000 !important;
+    font-weight: 800 !important;
+    transition: all 0.3s ease !important;
+    letter-spacing: 0.5px !important;
+}
+.button:hover, input[type=submit]:hover {
+    box-shadow: 0 0 20px rgba(255,100,0,0.5) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ── Form inputs ── */
+input, textarea, select {
+    background: rgba(15, 5, 0, 0.8) !important;
+    border: 1px solid rgba(255,80,0,0.3) !important;
+    border-radius: 8px !important;
+    color: #ffffff !important;
+    padding: 10px 14px !important;
+    font-size: 0.9rem !important;
+    line-height: 1.4 !important;
+    min-height: 44px !important;
+    box-sizing: border-box !important;
+    transition: all 0.3s ease !important;
+}
+
+
+select option {
+    background-color: #0f0500 !important;
+    color: #ffffff !important;
+}
+input:focus, textarea:focus, select:focus {
+    border-color: rgba(255,100,0,0.6) !important;
+    box-shadow: 0 0 12px rgba(255,80,0,0.2) !important;
+    outline: none !important;
+}
+
+
+/* ── Admin restriction notice banner ── */
+#content > h1:first-of-type::after {
+    content: ' — Moderator Mode';
+    font-size: 0.6em;
+    color: rgba(255,130,60,0.5);
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* ── Recent actions panel ── */
+#recent-actions-module {
+    border: 1px solid rgba(var(--theme-primary-rgb), 0.15) !important;
+}
+#recent-actions-module h3 {
+    color: var(--theme-secondary) !important;
+    opacity: 0.9;
+    font-size: 0.85rem !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 1.2rem !important;
+}
+#recent-actions-module .mini.quiet {
+    color: #ffaa00 !important; /* Brighter orange for metadata */
+    font-weight: 600;
+    opacity: 0.9;
+}
+.quiet { color: rgba(255, 232, 214, 0.95) !important; }
+
+.results table tbody td {
+    color: #ffe8d6 !important;
+}
+.results table tbody tr:nth-child(even) {
+    background: rgba(255,255,255,0.02) !important;
+}
+.results table tbody tr.selected td {
+    color: #ffffff !important;
+}
+.module table { background: transparent !important; }
+.module table tr { background: transparent !important; border-bottom: 1px solid rgba(255,255,255,0.05) !important; }
+.module table td, .module table th { border: none !important; }
+
+
+
+
+/* ══ BLOG GIF BACKGROUND (admin pages) ══ */
+#blog-gif-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.blog-float-icon {
+    position: absolute;
+    bottom: -120px;
+    opacity: 0;
+    animation: blogIconFloat linear infinite;
+    filter: blur(0.4px);
+    will-change: transform, opacity;
+    user-select: none;
+}
+@keyframes blogIconFloat {
+    0%   { transform: translateY(0)     translateX(0)   rotate(0deg)   scale(0.8); opacity: 0; }
+    8%   { opacity: 0.5; }
+    50%  { transform: translateY(-50vh) translateX(var(--sway-x, 30px))  rotate(var(--rot-mid,  20deg)) scale(1.05); opacity: 0.4; }
+    92%  { opacity: 0.3; }
+    100% { transform: translateY(-105vh) translateX(var(--sway-end,-20px)) rotate(var(--rot-end,-10deg)) scale(0.75); opacity: 0; }
+}
+/* Admin palette glows */
+.blog-float-icon.glow-a { text-shadow: 0 0 18px rgba(255,100,30,0.9);  color: rgba(255,100,30,0.75); }
+.blog-float-icon.glow-b { text-shadow: 0 0 18px rgba(255,180,0,0.9);   color: rgba(255,180,0,0.75); }
+.blog-float-icon.glow-c { text-shadow: 0 0 18px rgba(255,60,60,0.9);   color: rgba(255,60,60,0.75); }
+.blog-float-icon.glow-d { text-shadow: 0 0 18px rgba(255,210,80,0.9);  color: rgba(255,210,80,0.75); }
+/* User palette glows (user pages in admin) */
+.blog-float-icon.glow-u { text-shadow: 0 0 18px rgba(0,210,255,0.9);   color: rgba(0,210,255,0.75); }
+.blog-float-icon.glow-v { text-shadow: 0 0 18px rgba(161,85,255,0.9);  color: rgba(161,85,255,0.75); }
+.blog-float-icon.glow-w { text-shadow: 0 0 18px rgba(0,255,157,0.9);   color: rgba(0,255,157,0.75); }
+.blog-float-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    opacity: 0;
+    animation: adminRingPulse 3s ease-out infinite;
+}
+@keyframes adminRingPulse {
+    0%   { transform: translate(-50%,-50%) scale(0.5); opacity: 0.5; }
+    100% { transform: translate(-50%,-50%) scale(2.5); opacity: 0; }
+}
+
+
+</style>
+{% endif %}
+
+<!-- ✦ Blog GIF Background Spawner — Admin Dashboard ✦ -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Inject the GIF container into the body
+    var gifBg = document.createElement('div');
+    gifBg.id = 'blog-gif-bg';
+    document.body.insertBefore(gifBg, document.body.firstChild);
+
+    var isUser  = document.location.pathname.indexOf('/user/') !== -1;
+
+    // ── Mark body so CSS can target user vs admin ──
+    if (isUser) document.body.classList.add('user-theme');
+
+
+
+    var ICONS = [
+        'fas fa-feather-alt', 'fas fa-pen-nib', 'fas fa-book-open',
+        'fas fa-newspaper',   'fas fa-hashtag',  'fas fa-quote-left',
+        'fas fa-star',        'fas fa-at',        'fas fa-pencil-alt',
+        'fas fa-paragraph',   'fas fa-align-left','fas fa-bookmark',
+        'fas fa-tag',         'fas fa-rss',        'fas fa-edit',
+        'fas fa-scroll',      'fas fa-signature',
+    ];
+
+    var ADMIN_GLOWS = ['glow-a','glow-b','glow-c','glow-d'];
+    var USER_GLOWS  = ['glow-u','glow-v','glow-w'];
+    var SIZES = ['1rem','1.3rem','1.6rem','2rem','2.5rem','3rem'];
+
+    function rand(a,b){ return a + Math.random()*(b-a); }
+    function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+    function spawn(){
+        var el = document.createElement('i');
+        el.className = pick(ICONS) + ' blog-float-icon ' + pick(isUser ? USER_GLOWS : ADMIN_GLOWS);
+        var dur   = rand(8,20);
+        var delay = rand(0,dur);
+        var sx    = (Math.random()>0.5?1:-1)*rand(20,110);
+        var se    = (Math.random()>0.5?1:-1)*rand(15,75);
+        var rm    = (Math.random()>0.5?1:-1)*rand(10,35);
+        var re    = (Math.random()>0.5?1:-1)*rand(5,20);
+        el.style.cssText =
+            'left:'+rand(0,95)+'%;'+
+            'font-size:'+pick(SIZES)+';'+
+            'animation-duration:'+dur+'s;'+
+            'animation-delay:-'+delay+'s;'+
+            '--sway-x:'+sx+'px;'+
+            '--sway-end:'+se+'px;'+
+            '--rot-mid:'+rm+'deg;'+
+            '--rot-end:'+re+'deg;';
+        gifBg.appendChild(el);
+        setTimeout(function(){ if(el.parentNode===gifBg) gifBg.removeChild(el); }, (dur+delay+1)*1000);
+    }
+
+    for(var i=0;i<22;i++) spawn();
+    setInterval(spawn, 900);
+});
+</script>
+
+{% endblock %}

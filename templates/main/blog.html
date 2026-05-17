@@ -1,0 +1,228 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+{% load static %}
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<div class="container-fluid text-center pt-5 pb-2" style="position:relative; z-index:1;">
+    <p class="text-uppercase mb-2"
+       style="font-size:0.72rem; letter-spacing:3px; color:rgba(157,80,187,0.8); font-weight:700;">
+        ✦ &nbsp; Curated Collections &nbsp; ✦
+    </p>
+    <h1 class="main-page-title" data-aos="zoom-in">Blog Universe</h1>
+    <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+        Explore blogs sorted by category — scroll right to discover more.
+    </p>
+</div>
+
+<!-- ══ KANBAN BOARD ══════════════════════════════════════ -->
+<div class="kanban-board" style="position:relative; z-index:1;">
+
+    <!-- ── Popular ── -->
+    <div class="kanban-column col-popular" data-aos="fade-up" data-aos-delay="0">
+        <div class="kanban-header">
+            <span><i class="fas fa-fire mr-2"></i>Popular</span>
+            <span class="badge">{{ popular_post|length }}</span>
+        </div>
+        {% for i in popular_post %}
+        <div class="kanban-card theme-blue" onclick="window.location='{% url 'single_blog' i.id %}'">
+            <div class="card-art">
+                {% if i.featured_image %}<img src="{{ i.featured_image.url }}" alt="{{ i.title }}">{% else %}<img src="/media/Images/default.png" alt="{{ i.title }}">{% endif %}
+                <div class="card-art-icon"><i class="fas fa-fire"></i></div>
+                <span class="card-art-badge">{{ i.category }}</span>
+            </div>
+            <div class="card-body-inner">
+                <div class="kanban-card-title">
+                    <a href="{% url 'single_blog' i.id %}">{{ i.title|truncatechars:45 }}</a>
+                </div>
+                <div class="kanban-card-meta">
+                    <div class="kanban-card-author">
+                        <div class="author-avatar" style="width:24px;height:24px;font-size:0.7rem;">{{ i.author|make_list|first|upper }}</div>
+                        <span>{{ i.author }}</span>
+                    </div>
+                    <span><i class="far fa-calendar-alt mr-1"></i>{{ i.date }}</span>
+                </div>
+                <div class="kanban-bars">
+                    <div class="bar bar-1"></div><div class="bar bar-2"></div><div class="bar bar-3"></div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p style="text-align:center; color:rgba(150,180,220,0.4); font-size:0.8rem; padding:20px;">No posts</p>
+        {% endfor %}
+    </div>
+
+    <!-- ── Editor Pick ── -->
+    <div class="kanban-column col-editor" data-aos="fade-up" data-aos-delay="100">
+        <div class="kanban-header">
+            <span><i class="fas fa-pen-nib mr-2"></i>Editor Pick</span>
+            <span class="badge">{{ editorpick_post|length }}</span>
+        </div>
+        {% for i in editorpick_post %}
+        <div class="kanban-card theme-purple" onclick="window.location='{% url 'single_blog' i.id %}'">
+            <div class="card-art">
+                {% if i.featured_image %}<img src="{{ i.featured_image.url }}" alt="{{ i.title }}">{% else %}<img src="/media/Images/default.png" alt="{{ i.title }}">{% endif %}
+                <div class="card-art-icon"><i class="fas fa-pen-nib"></i></div>
+                <span class="card-art-badge">{{ i.category }}</span>
+            </div>
+            <div class="card-body-inner">
+                <div class="kanban-card-title">
+                    <a href="{% url 'single_blog' i.id %}">{{ i.title|truncatechars:45 }}</a>
+                </div>
+                <div class="kanban-card-meta">
+                    <div class="kanban-card-author">
+                        <div class="author-avatar" style="width:24px;height:24px;font-size:0.7rem;">{{ i.author|make_list|first|upper }}</div>
+                        <span>{{ i.author }}</span>
+                    </div>
+                    <span><i class="far fa-calendar-alt mr-1"></i>{{ i.date }}</span>
+                </div>
+                <div class="kanban-bars">
+                    <div class="bar bar-1"></div><div class="bar bar-4"></div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p style="text-align:center; color:rgba(150,180,220,0.4); font-size:0.8rem; padding:20px;">No posts</p>
+        {% endfor %}
+    </div>
+
+    <!-- ── Latest ── -->
+    <div class="kanban-column col-latest" data-aos="fade-up" data-aos-delay="200">
+        <div class="kanban-header">
+            <span><i class="fas fa-bolt mr-2"></i>Latest</span>
+            <span class="badge">{{ latest_post|length }}</span>
+        </div>
+        {% for i in latest_post %}
+        <div class="kanban-card theme-emerald" onclick="window.location='{% url 'single_blog' i.id %}'">
+            <div class="card-art">
+                {% if i.featured_image %}<img src="{{ i.featured_image.url }}" alt="{{ i.title }}">{% else %}<img src="/media/Images/default.png" alt="{{ i.title }}">{% endif %}
+                <div class="card-art-icon"><i class="fas fa-bolt"></i></div>
+                <span class="card-art-badge">{{ i.category }}</span>
+            </div>
+            <div class="card-body-inner">
+                <div class="kanban-card-title">
+                    <a href="{% url 'single_blog' i.id %}">{{ i.title|truncatechars:45 }}</a>
+                </div>
+                <div class="kanban-card-meta">
+                    <div class="kanban-card-author">
+                        <div class="author-avatar" style="width:24px;height:24px;font-size:0.7rem;">{{ i.author|make_list|first|upper }}</div>
+                        <span>{{ i.author }}</span>
+                    </div>
+                    <span><i class="far fa-calendar-alt mr-1"></i>{{ i.date }}</span>
+                </div>
+                <div class="kanban-bars">
+                    <div class="bar bar-2"></div><div class="bar bar-3"></div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p style="text-align:center; color:rgba(150,180,220,0.4); font-size:0.8rem; padding:20px;">No posts</p>
+        {% endfor %}
+    </div>
+
+    <!-- ── Inspirational ── -->
+    <div class="kanban-column col-inspirational" data-aos="fade-up" data-aos-delay="300">
+        <div class="kanban-header">
+            <span><i class="fas fa-lightbulb mr-2"></i>Inspirational</span>
+            <span class="badge">{{ inspirational_post|length }}</span>
+        </div>
+        {% for i in inspirational_post %}
+        <div class="kanban-card theme-amber" onclick="window.location='{% url 'single_blog' i.id %}'">
+            <div class="card-art">
+                {% if i.featured_image %}<img src="{{ i.featured_image.url }}" alt="{{ i.title }}">{% else %}<img src="/media/Images/default.png" alt="{{ i.title }}">{% endif %}
+                <div class="card-art-icon"><i class="fas fa-lightbulb"></i></div>
+                <span class="card-art-badge">{{ i.category }}</span>
+            </div>
+            <div class="card-body-inner">
+                <div class="kanban-card-title">
+                    <a href="{% url 'single_blog' i.id %}">{{ i.title|truncatechars:45 }}</a>
+                </div>
+                <div class="kanban-card-meta">
+                    <div class="kanban-card-author">
+                        <div class="author-avatar" style="width:24px;height:24px;font-size:0.7rem;">{{ i.author|make_list|first|upper }}</div>
+                        <span>{{ i.author }}</span>
+                    </div>
+                    <span><i class="far fa-calendar-alt mr-1"></i>{{ i.date }}</span>
+                </div>
+                <div class="kanban-bars">
+                    <div class="bar bar-1"></div><div class="bar bar-2"></div>
+                    <div class="bar bar-3"></div><div class="bar bar-4"></div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p style="text-align:center; color:rgba(150,180,220,0.4); font-size:0.8rem; padding:20px;">No posts</p>
+        {% endfor %}
+    </div>
+
+    <!-- ── Trending ── -->
+    <div class="kanban-column col-trending" data-aos="fade-up" data-aos-delay="400">
+        <div class="kanban-header">
+            <span><i class="fas fa-chart-line mr-2"></i>Trending</span>
+            <span class="badge">{{ trending_post|length }}</span>
+        </div>
+        {% for i in trending_post %}
+        <div class="kanban-card theme-rose" onclick="window.location='{% url 'single_blog' i.id %}'">
+            <div class="card-art">
+                {% if i.featured_image %}<img src="{{ i.featured_image.url }}" alt="{{ i.title }}">{% else %}<img src="/media/Images/default.png" alt="{{ i.title }}">{% endif %}
+                <div class="card-art-icon"><i class="fas fa-chart-line"></i></div>
+                <span class="card-art-badge">{{ i.category }}</span>
+            </div>
+            <div class="card-body-inner">
+                <div class="kanban-card-title">
+                    <a href="{% url 'single_blog' i.id %}">{{ i.title|truncatechars:45 }}</a>
+                </div>
+                <div class="kanban-card-meta">
+                    <div class="kanban-card-author">
+                        <div class="author-avatar" style="width:24px;height:24px;font-size:0.7rem;">{{ i.author|make_list|first|upper }}</div>
+                        <span>{{ i.author }}</span>
+                    </div>
+                    <span><i class="far fa-calendar-alt mr-1"></i>{{ i.date }}</span>
+                </div>
+                <div class="kanban-bars">
+                    <div class="bar bar-1"></div><div class="bar bar-3"></div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p style="text-align:center; color:rgba(150,180,220,0.4); font-size:0.8rem; padding:20px;">No posts</p>
+        {% endfor %}
+    </div>
+
+    <!-- ── Recent ── -->
+    <div class="kanban-column col-recent" data-aos="fade-up" data-aos-delay="500">
+        <div class="kanban-header">
+            <span><i class="fas fa-history mr-2"></i>Recent</span>
+            <span class="badge">{{ recent_post|length }}</span>
+        </div>
+        {% for i in recent_post %}
+        <div class="kanban-card theme-blue" onclick="window.location='{% url 'single_blog' i.id %}'">
+            <div class="card-art">
+                {% if i.featured_image %}<img src="{{ i.featured_image.url }}" alt="{{ i.title }}">{% else %}<img src="/media/Images/default.png" alt="{{ i.title }}">{% endif %}
+                <div class="card-art-icon"><i class="fas fa-history"></i></div>
+                <span class="card-art-badge">{{ i.category }}</span>
+            </div>
+            <div class="card-body-inner">
+                <div class="kanban-card-title">
+                    <a href="{% url 'single_blog' i.id %}">{{ i.title|truncatechars:45 }}</a>
+                </div>
+                <div class="kanban-card-meta">
+                    <div class="kanban-card-author">
+                        <div class="author-avatar" style="width:24px;height:24px;font-size:0.7rem;">{{ i.author|make_list|first|upper }}</div>
+                        <span>{{ i.author }}</span>
+                    </div>
+                    <span><i class="far fa-calendar-alt mr-1"></i>{{ i.date }}</span>
+                </div>
+                <div class="kanban-bars">
+                    <div class="bar bar-2"></div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p style="text-align:center; color:rgba(150,180,220,0.4); font-size:0.8rem; padding:20px;">No posts</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

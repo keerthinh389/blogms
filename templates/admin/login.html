@@ -1,0 +1,63 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<style>
+    .main-wrapper {
+        background: radial-gradient(circle at center, #1e3a8a 0%, #0f172a 100%);
+        min-height: 100vh;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .neon-icon {
+        position: absolute;
+        color: #3b82f6;
+        opacity: 0.2;
+        filter: drop-shadow(0 0 20px #3b82f6);
+        animation: pulseIcon 4s infinite alternate;
+    }
+
+    @keyframes pulseIcon {
+        from {
+            opacity: 0.1;
+            transform: scale(1);
+        }
+
+        to {
+            opacity: 0.3;
+            transform: scale(1.1);
+        }
+    }
+
+    .neon-card {
+        background: rgba(15, 23, 42, 0.85);
+        border: 2px solid #3b82f6;
+        border-radius: 25px;
+        box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+    }
+</style>
+
+<main class="main-wrapper d-flex align-items-center justify-content-center">
+    <i class="fas fa-chart-line neon-icon" style="top: 15%; left: 20%; font-size: 5rem;"></i>
+    <i class="fas fa-envelope-open-text neon-icon"
+        style="bottom: 15%; left: 10%; font-size: 4rem; animation-delay: 1s;"></i>
+    <i class="fas fa-keyboard neon-icon" style="top: 10%; right: 15%; font-size: 4.5rem; animation-delay: 2s;"></i>
+    <i class="fas fa-images neon-icon" style="bottom: 20%; right: 5%; font-size: 3.5rem; animation-delay: 1.5s;"></i>
+
+    <div class="col-lg-4">
+        <div class="card neon-card p-5 text-white text-center">
+            <h3 class="fw-light mb-0">BLOG MATE</h3>
+            <h2 class="fw-bold text-primary mb-5">DASHBOARD</h2>
+            <form method="POST" action="{{ app_path }}">
+                {% csrf_token %}
+                <input type="text" name="username" class="form-control bg-dark text-white border-0 mb-3"
+                    placeholder="Username" style="height: 50px;">
+                <input type="password" name="password" class="form-control bg-dark text-white border-0 mb-4"
+                    placeholder="Password" style="height: 50px;">
+                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold" style="border-radius: 10px;">SIGN
+                    IN</button>
+            </form>
+        </div>
+    </div>
+</main>
+{% endblock %}

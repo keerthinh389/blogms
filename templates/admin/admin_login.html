@@ -1,0 +1,380 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<style>
+/* ═══ ADMIN LOGIN — "Command Center" Dark Red/Gold Theme ═══ */
+
+/* ── Full page background image behind the admin login ── */
+body {
+    background-color: #0a0005 !important;
+    position: relative;
+}
+
+/* The fire/embers background image */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image: url('/static/assets/images/admin_bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    filter: brightness(0.35) saturate(1.8);
+}
+
+/* Atmospheric gradient overlay */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse 70% 60% at 90% 10%,  rgba(255,80,0,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 55% at 10% 85%,  rgba(255,160,0,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 45% at 50% 50%,  rgba(180,0,0,0.1) 0%, transparent 65%);
+    animation: adminLoginMeshDrift 20s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+@keyframes adminLoginMeshDrift {
+    0%   { opacity: 1;   filter: hue-rotate(0deg); }
+    50%  { opacity: 0.85; filter: hue-rotate(15deg); }
+    100% { opacity: 1;   filter: hue-rotate(-10deg); }
+}
+
+.admin-login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    z-index: 1;
+}
+
+/* Left visual panel */
+.admin-visual-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 50px;
+    background: linear-gradient(145deg, #1a0a2e 0%, #16002b 40%, #0d0015 100%);
+    border-right: 1px solid rgba(255,60,0,0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated grid lines in the visual panel */
+.admin-visual-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,60,0,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,60,0,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridScroll 20s linear infinite;
+}
+@keyframes gridScroll {
+    from { background-position: 0 0; }
+    to   { background-position: 40px 40px; }
+}
+
+/* Central shield/icon animation */
+.admin-icon-ring {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin-bottom: 40px;
+    flex-shrink: 0;
+}
+.admin-icon-ring .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid;
+    animation: ringPulse 3s ease-in-out infinite;
+}
+.admin-icon-ring .ring:nth-child(1) {
+    inset: 0;
+    border-color: rgba(255,80,0,0.6);
+    animation-delay: 0s;
+}
+.admin-icon-ring .ring:nth-child(2) {
+    inset: 15px;
+    border-color: rgba(255,140,0,0.4);
+    animation-delay: 0.6s;
+}
+.admin-icon-ring .ring:nth-child(3) {
+    inset: 30px;
+    border-color: rgba(255,200,0,0.25);
+    animation-delay: 1.2s;
+}
+@keyframes ringPulse {
+    0%,100% { transform: scale(1);   opacity: 0.8; }
+    50%      { transform: scale(1.08); opacity: 1;   }
+}
+.admin-icon-core {
+    position: absolute;
+    inset: 45px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,80,0,0.3), rgba(255,20,0,0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    color: #ff6030;
+    filter: drop-shadow(0 0 20px rgba(255,80,0,0.8));
+    animation: iconGlow 2.5s ease-in-out infinite alternate;
+}
+@keyframes iconGlow {
+    from { filter: drop-shadow(0 0 15px rgba(255,80,0,0.6)); color: #ff6030; }
+    to   { filter: drop-shadow(0 0 35px rgba(255,160,0,0.9)); color: #ffaa00; }
+}
+
+.admin-panel-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    background: linear-gradient(90deg, #ff6030, #ffaa00, #ff6030);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmerText 3s linear infinite;
+    position: relative;
+    z-index: 1;
+}
+@keyframes shimmerText {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+.admin-panel-sub {
+    color: rgba(255,150,80,0.55);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Floating stat chips */
+.admin-chips {
+    display: flex;
+    gap: 12px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+.admin-chip {
+    background: rgba(255,80,0,0.1);
+    border: 1px solid rgba(255,80,0,0.25);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 0.75rem;
+    color: rgba(255,160,80,0.8);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Right form panel */
+.admin-form-panel {
+    flex: 0 0 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 50px;
+    background: rgba(10,5,20,0.95);
+    backdrop-filter: blur(20px);
+}
+
+.admin-form-box {
+    width: 100%;
+}
+
+.admin-form-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,80,0,0.6);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.admin-form-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+}
+.admin-form-heading span {
+    background: linear-gradient(90deg, #ff6030, #ffaa00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.admin-form-sub {
+    color: rgba(200,150,100,0.5);
+    font-size: 0.85rem;
+    margin-bottom: 36px;
+}
+
+.admin-field-wrap {
+    margin-bottom: 20px;
+}
+.admin-field-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,130,60,0.7);
+    margin-bottom: 8px;
+}
+.admin-field {
+    width: 100%;
+    background: rgba(255,80,0,0.06);
+    border: 1px solid rgba(255,80,0,0.2);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+}
+.admin-field::placeholder { color: rgba(200,150,100,0.35); }
+.admin-field:focus {
+    border-color: #ff6030;
+    box-shadow: 0 0 0 3px rgba(255,80,0,0.15), 0 0 20px rgba(255,80,0,0.1);
+}
+
+.admin-submit-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #ff4000, #ff8c00);
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.35s ease;
+    box-shadow: 0 4px 20px rgba(255,80,0,0.35);
+    position: relative;
+    overflow: hidden;
+}
+.admin-submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transition: left 0.5s ease;
+}
+.admin-submit-btn:hover::before { left: 100%; }
+.admin-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255,80,0,0.55);
+    background: linear-gradient(90deg, #ff5500, #ffaa00);
+}
+
+.admin-form-alert {
+    background: rgba(255,50,0,0.12);
+    border: 1px solid rgba(255,80,0,0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: #ff9060;
+}
+
+@media (max-width: 900px) {
+    .admin-login-wrap { flex-direction: column; }
+    .admin-visual-panel { padding: 50px 30px; }
+    .admin-form-panel { flex: none; width: 100%; padding: 40px 24px; }
+    .admin-icon-ring { width: 130px; height: 130px; }
+    .admin-icon-core { font-size: 2.5rem; }
+}
+</style>
+
+<div class="admin-login-wrap">
+
+    <!-- ── Visual Left Panel ── -->
+    <div class="admin-visual-panel">
+        <div class="admin-icon-ring">
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="admin-icon-core">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+        </div>
+        <h2 class="admin-panel-title">Command Center</h2>
+        <p class="admin-panel-sub">Admin Control Panel</p>
+        <div class="admin-chips">
+            <span class="admin-chip"><i class="fas fa-lock mr-1"></i> Restricted Access</span>
+            <span class="admin-chip"><i class="fas fa-eye mr-1"></i> Moderator View</span>
+            <span class="admin-chip"><i class="fas fa-edit mr-1"></i> Edit &amp; Review</span>
+        </div>
+    </div>
+
+    <!-- ── Form Right Panel ── -->
+    <div class="admin-form-panel">
+        <div class="admin-form-box">
+
+            <div class="admin-form-eyebrow">&#x1F512; &nbsp; Admin Portal</div>
+            <h1 class="admin-form-heading">Sign In as <span>Admin</span></h1>
+            <p class="admin-form-sub">Access is restricted to authorized administrators only.</p>
+
+            {% if form.errors %}
+            <div class="admin-form-alert">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                Invalid credentials. Please try again.
+            </div>
+            {% endif %}
+
+            <form method="POST" action="{{ app_path }}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <div class="admin-field-wrap">
+                    <label class="admin-field-label" for="admin_username">
+                        <i class="fas fa-user-shield mr-1"></i> Admin Username
+                    </label>
+                    <input type="text" id="admin_username" name="username" class="admin-field" placeholder="Enter admin username" required autocomplete="username">
+                </div>
+
+                <div class="admin-field-wrap">
+                    <label class="admin-field-label" for="admin_password">
+                        <i class="fas fa-key mr-1"></i> Password
+                    </label>
+                    <input type="password" id="admin_password" name="password" class="admin-field" placeholder="Enter your password" required autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="admin-submit-btn">
+                    <i class="fas fa-arrow-right mr-2"></i> Access Command Center
+                </button>
+            </form>
+
+            <p style="text-align:center; margin-top:28px; font-size:0.78rem; color:rgba(180,120,80,0.45); letter-spacing:0.5px;">
+                Not an admin? &nbsp;
+                <a href="/user/login/" style="color:rgba(255,160,80,0.65); text-decoration:none; font-weight:600;">User Login &rarr;</a>
+            </p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+{% load static %}
+<main class="blog-post">
+    <div class="container">
+        {% for i in post %}
+        <h1 class="edica-page-title text-center" data-aos="fade-up" style="margin-top: 40px; margin-bottom: 20px; color: white;">{{i.title}}</h1>
+        <p class="edica-blog-post-meta text-center mb-5" data-aos="fade-up" data-aos-delay="200" style="color: #e2e8f0;">
+            <i class="far fa-user mr-2"></i>{{i.author}} &nbsp;&bull;&nbsp; <i class="far fa-calendar-alt mx-2"></i>{{i.date}}
+        </p>
+        <section class="blog-post-featured-img" data-aos="fade-up" data-aos-delay="300">
+            {% if i.featured_image %}
+                <img src="{{ i.featured_image.url }}" alt="{{ i.title }}" class="w-100" style="border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            {% else %}
+                <img src="/media/Images/default.png" alt="{{ i.title }}" class="w-100" style="border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            {% endif %}
+        </section>
+        <section class="post-content mt-5">
+            <div class="row">
+                <div class="col-lg-9 mx-auto" data-aos="fade-up">
+                    <div class="card shadow-lg border-0 mb-5" style="background-color: white; border-radius: 12px; border-top: 4px solid var(--kanban-blue);">
+                        <div class="card-body p-4 p-md-5" style="color: #1e293b;">
+                            {{i.content | safe}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+          
+     
+        </section>
+        <div class="row">
+            <div class="col-lg-9 mx-auto">
+                <section class="related-posts">
+                  
+                </section>
+           {% endfor %}
+            </div>
+        </div>
+    </div>
+</main>
+
+
+            {% endblock %}

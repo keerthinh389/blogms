@@ -1,0 +1,49 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<main style="margin-top: 40px; margin-bottom: 40px;">
+    <div class="container" style="min-height: 70vh; display: flex; align-items: center; justify-content: center;">
+        <div class="card shadow-lg border-0" style="background-color: white; border-radius: 12px; border-top: 4px solid var(--kanban-blue); width: 100%; max-width: 500px;">
+            <div class="card-body p-4 p-md-5">
+                <h2 class="text-center mb-4" style="color: #1e293b; font-weight: 700;">Create Account</h2>
+                
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="border-radius: 8px;">
+                            {{ message }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST" action="{% url 'signup' %}">
+                    {% csrf_token %}
+                    <div class="form-group mb-3">
+                        <label for="username" style="color: #64748b; font-weight: 500; margin-bottom: 8px;">Username</label>
+                        <input type="text" class="form-control" id="username" name="username" required style="border-radius: 8px; padding: 12px; border: 1px solid #e2e8f0; background: #f8fafc; color: #1e293b;">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="email" style="color: #64748b; font-weight: 500; margin-bottom: 8px;">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" required style="border-radius: 8px; padding: 12px; border: 1px solid #e2e8f0; background: #f8fafc; color: #1e293b;">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="password" style="color: #64748b; font-weight: 500; margin-bottom: 8px;">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" required style="border-radius: 8px; padding: 12px; border: 1px solid #e2e8f0; background: #f8fafc; color: #1e293b;">
+                    </div>
+                    <div class="form-group mb-4">
+                        <label for="confirm_password" style="color: #64748b; font-weight: 500; margin-bottom: 8px;">Confirm Password</label>
+                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" required style="border-radius: 8px; padding: 12px; border: 1px solid #e2e8f0; background: #f8fafc; color: #1e293b;">
+                    </div>
+                    <button type="submit" class="btn btn-block" style="background-color: var(--kanban-blue); color: white; font-weight: 600; padding: 12px; border-radius: 8px; font-size: 1.1rem;">Sign Up</button>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <p style="color: #64748b; margin-bottom: 0;">Already have an account? <a href="{% url 'login' %}" style="color: var(--kanban-blue); font-weight: 600; text-decoration: none;">Log In</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

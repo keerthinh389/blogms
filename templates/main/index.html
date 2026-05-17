@@ -1,0 +1,124 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+{% load static %}
+
+<!-- ══ HERO SECTION ══════════════════════════════════════ -->
+<div class="container-fluid text-center pt-5 pb-3" style="position:relative; z-index:1;">
+
+    <p class="text-uppercase mb-2"
+       style="font-size:0.72rem; letter-spacing:3px; color:rgba(0,210,255,0.7); font-weight:700;">
+        ✦ &nbsp; Latest Stories &nbsp; ✦
+    </p>
+
+    <h1 class="main-page-title" data-aos="zoom-in">
+        Visual Blog<br>Dashboard
+    </h1>
+
+    <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+        Discover stories, ideas, and perspectives from every corner of the world.
+    </p>
+
+    <!-- Animated stats row -->
+    <div class="hero-stats" data-aos="fade-up" data-aos-delay="350">
+        <div class="hero-stat">
+            <div class="hero-stat-num">{{ latest_post|length }}+</div>
+            <div class="hero-stat-label">Latest Posts</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-num">∞</div>
+            <div class="hero-stat-label">Ideas</div>
+        </div>
+        <div class="hero-stat">
+            <div class="hero-stat-num">24/7</div>
+            <div class="hero-stat-label">Always Fresh</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ══ BLOG GRID ══════════════════════════════════════════ -->
+<div class="container" style="position:relative; z-index:1;">
+
+    <div class="section-label" data-aos="fade-right">
+        <i class="fas fa-fire-alt mr-2" style="color:var(--neon-blue);"></i>
+        Featured Posts
+    </div>
+
+    <div class="blog-grid">
+        {% for i in latest_post %}
+        <div class="kanban-card {% cycle 'theme-blue' 'theme-purple' 'theme-emerald' 'theme-amber' 'theme-rose' %}"
+             data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00"
+             onclick="window.location='{% url 'single_blog' i.id %}'">
+
+            <!-- ── Visual Art Header ── -->
+            <div class="card-art">
+                {% if i.featured_image %}
+                    <img src="{{ i.featured_image.url }}" alt="{{ i.title }}">
+                {% else %}
+                    <img src="/media/Images/default.png" alt="{{ i.title }}">
+                {% endif %}
+                <!-- Decorative icon (shows if no image, blends if image exists) -->
+                <div class="card-art-icon">
+                    {% if i.category.name == "Technology" or i.category.name == "Python Language" %}
+                        <i class="fas fa-code"></i>
+                    {% elif i.category.name == "Health" or i.category.name == "Health and fitness blogs" %}
+                        <i class="fas fa-heartbeat"></i>
+                    {% elif i.category.name == "Travel" %}
+                        <i class="fas fa-globe-americas"></i>
+                    {% elif i.category.name == "Food" %}
+                        <i class="fas fa-utensils"></i>
+                    {% elif i.category.name == "Science" %}
+                        <i class="fas fa-atom"></i>
+                    {% else %}
+                        <i class="fas fa-feather-alt"></i>
+                    {% endif %}
+                </div>
+                <span class="card-art-badge">{{ i.category }}</span>
+                <span class="card-art-id">#{{ i.id }}</span>
+            </div>
+
+            <!-- ── Card Body ── -->
+            <div class="card-body-inner">
+                <h4>
+                    <a href="{% url 'single_blog' i.id %}">
+                        {{ i.title|truncatechars:55 }}
+                    </a>
+                </h4>
+
+                <!-- Progress bar (visual engagement indicator) -->
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         style="width: {% cycle '88%' '62%' '95%' '47%' '73%' %};">
+                    </div>
+                </div>
+
+                <div class="card-author-row">
+                    <div class="author-chip">
+                        <div class="author-avatar">
+                            {{ i.author|make_list|first|upper }}
+                        </div>
+                        <div>
+                            <div class="author-name">{{ i.author }}</div>
+                            <div class="card-date">
+                                <i class="far fa-calendar-alt mr-1"></i>{{ i.date|date:"M d, Y" }}
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{% url 'single_blog' i.id %}" class="view-btn">
+                        Read <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5" style="color: rgba(150,180,220,0.6);">
+            <i class="fas fa-feather fa-3x mb-3 d-block" style="color: var(--neon-blue); opacity:0.4;"></i>
+            No posts yet. Start creating!
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
